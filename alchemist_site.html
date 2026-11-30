@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алхемич — Мөрөөдлийн аялал</title>
+<style>
+:root{--sand:#e9c98f;--gold:#d7a64d;--ink:#251d16;--cream:#fff8ec;--muted:#6e5b45}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+header{position:sticky;top:0;z-index:10;background:#251d16ee;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 7%;backdrop-filter:blur(10px)}
+.logo{font-size:1.15rem;letter-spacing:.12em}
+nav{display:flex;gap:22px}nav a{color:#f5dfb9;text-decoration:none;font-size:.92rem}nav a:hover{color:#fff}
+.hero{min-height:78vh;display:flex;align-items:center;padding:8% 10%;position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,#24180fdd,#4a2d17aa 55%,#8c5528aa),linear-gradient(180deg,#c98a4a,#e6b86e 45%,#7c4928); }
+.hero:before,.hero:after{content:"";position:absolute;bottom:-12%;width:120%;height:50%;left:-10%;border-radius:50% 50% 0 0;transform:rotate(-5deg);background:#b8793c;opacity:.65}
+.hero:after{bottom:-28%;left:25%;background:#e0b66f;transform:rotate(7deg);opacity:.8}
+.hero-content{max-width:680px;position:relative;z-index:2}
+.kicker{text-transform:uppercase;letter-spacing:.22em;color:#f2d39b;font-size:.8rem}
+h1{font-size:clamp(3.3rem,8vw,6.5rem);line-height:.95;margin:18px 0}
+.hero p{font-size:1.2rem;line-height:1.7;max-width:560px;color:#fff4df}
+.btn{display:inline-block;margin-top:18px;background:var(--gold);color:#261b10;text-decoration:none;padding:13px 22px;border-radius:2px;font-weight:bold;transition:.2s}
+.btn:hover{transform:translateY(-3px);background:#efc66e}
+section{padding:76px 9%;scroll-margin-top:70px}
+.section-title{font-size:2.3rem;margin:0 0 14px}
+.lead{color:var(--muted);line-height:1.8;max-width:760px;font-size:1.08rem}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.book-card{background:#392718;color:#f6e3c1;padding:32px;border-radius:4px;box-shadow:0 18px 35px #4c321c22;min-height:310px;display:flex;flex-direction:column;justify-content:center;border:1px solid #8f6538}
+.book-card .book-title{font-size:2.6rem;text-align:center;letter-spacing:.05em}
+.book-card .author{text-align:center;color:#d6b783;margin-top:15px}
+.book-card .ornament{text-align:center;font-size:2rem;color:var(--gold);margin:20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
+.fact{padding:17px;background:#f1e2c9;border-left:3px solid var(--gold)}.fact strong{display:block;margin-bottom:6px}.fact span{font-size:.92rem;color:var(--muted)}
+.story{background:#f0e2c9}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.step{background:#fff8ed;padding:22px;border-top:3px solid var(--gold)}
+.step .num{color:#b78335;font-size:1.8rem}
+.step h3{margin:10px 0}.step p{color:var(--muted);line-height:1.65;font-size:.96rem}
+.quote{background:#2b2017;color:#f6e3c1;text-align:center;padding:80px 10%}
+.quote blockquote{font-size:clamp(1.5rem,4vw,2.5rem);max-width:850px;margin:0 auto;line-height:1.5}
+.quote small{display:block;color:#d4ad70;margin-top:22px;letter-spacing:.1em}
+.characters{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.character{padding:24px;border:1px solid #dfc69f;background:#fffaf2}
+.character h3{color:#9b6c2d;margin-top:0}
+.character p{line-height:1.65;color:var(--muted)}
+.lesson-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.lesson{padding:17px;background:#f1e2c9;display:flex;gap:12px;align-items:flex-start}
+.lesson b{color:#a16d28}
+footer{padding:30px;text-align:center;background:#251d16;color:#d9c09a;font-size:.9rem}
+@media(max-width:760px){header{padding:13px 5%;}nav{gap:11px}nav a{font-size:.78rem}.about-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.characters{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.lesson-list{grid-template-columns:1fr}section{padding:58px 6%}.hero{min-height:70vh;padding:10% 7%}}
+@media(max-width:430px){nav a:nth-child(3){display:none}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ АЛХЕМИЧ</div>
+  <nav>
+    <a href="#about">Ном</a><a href="#story">Үйл явдал</a><a href="#characters">Дүрүүд</a><a href="#meaning">Санаа</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <div class="kicker">Пауло Коэльо · Уран зохиол</div>
+    <h1>Алхемич</h1>
+    <p>Мөрөөдлөө дагах зориг, өөрийгөө таних аялал, амьдралын замд нуугдсан тэмдгүүдийн тухай сэтгэл хөдөлгөм түүх.</p>
+    <a class="btn" href="#about">Номтой танилцах ↓</a>
+  </div>
+</section>
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Номын тухай</h2>
+      <p class="lead"><em>“Алхемич”</em> бол Бразилын зохиолч Пауло Коэльогийн алдарт бүтээл. Залуу хоньчин Сантьяго Египетийн пирамидын дэргэд эрдэнэс байгаа тухай зүүдэлж, мөрөөдлөө олохын тулд холын аялалд гардаг.</p>
+      <p class="lead">Түүний аялал зөвхөн эрдэнэс хайх тухай биш. Энэ нь айдсаа даван туулах, өөрийн хүсэл мөрөөдлийг сонсох, ертөнцийг болон өөрийгөө ойлгох зам юм.</p>
+      <div class="facts">
+        <div class="fact"><strong>Зохиолч</strong><span>Пауло Коэльо</span></div>
+        <div class="fact"><strong>Төрөл</strong><span>Уран зохиол · Философи</span></div>
+        <div class="fact"><strong>Гол дүр</strong><span>Сантьяго</span></div>
+      </div>
+    </div>
+    <div class="book-card"><div class="ornament">✦ ✧ ✦</div><div class="book-title">АЛХЕМИЧ</div><div class="author">PAULO COELHO</div><div class="ornament">☼</div></div>
+  </div>
+</section>
+<section class="story" id="story">
+  <h2 class="section-title">Сантьягогийн аялал</h2>
+  <p class="lead">Мөрөөдлөө дагасан түүний аяллын гол үе шатууд:</p>
+  <div class="steps">
+    <article class="step"><div class="num">01</div><h3>Зүүд</h3><p>Сантьяго пирамидын дэргэд эрдэнэс байгаа тухай давтагдсан зүүд зүүдэлнэ.</p></article>
+    <article class="step"><div class="num">02</div><h3>Аялал эхэлнэ</h3><p>Тэр танил амьдралаа орхин, мөрөөдлийнхөө төлөө замд гарна.</p></article>
+    <article class="step"><div class="num">03</div><h3>Сорилтууд</h3><p>Замдаа шинэ хүмүүс, саад бэрхшээл, чухал сургамжтай учирна.</p></article>
+    <article class="step"><div class="num">04</div><h3>Ухаарал</h3><p>Эрдэнэсийн эрэл нь өөрийгөө таньж, амьдралын үнэ цэнийг ойлгох аялал байсныг мэдэрнэ.</p></article>
+  </div>
+</section>
+<section id="characters">
+  <h2 class="section-title">Гол дүрүүд</h2>
+  <p class="lead">Сантьягогийн замд тааралдах хүмүүс түүний бодол, зорилгыг өөрчилж, ухааралд хүргэнэ.</p>
+  <div class="characters">
+    <article class="character"><h3>Сантьяго</h3><p>Мөрөөдлийнхөө төлөө зориг гарган аялалд гарсан залуу хоньчин. Тэр туршлагаар дамжуулан өөрийн хүсэл, итгэлийг таньж мэднэ.</p></article>
+    <article class="character"><h3>Алхемич</h3><p>Амьдралын нууц, өөрийгөө таних тухай Сантьягод чиглэл өгдөг ухаалаг багш.</p></article>
+    <article class="character"><h3>Фатима</h3><p>Сантьягогийн хайртай хүн. Хайр гэдэг мөрөөдөл, хувь хүний өсөлтийг хорих ёсгүй гэдгийг ойлгуулна.</p></article>
+  </div>
+</section>
+<section class="quote">
+  <blockquote>“Хүн өөрийн мөрөөдлийнхөө төлөө үнэн сэтгэлээсээ тэмүүлбэл, замдаа түүнийг чиглүүлэх зүйлсийг олж хардаг.”</blockquote>
+  <small>НОМЫН ГОЛ САНААГ ИЛЭРХИЙЛСЭН ТОВЧ УТГА</small>
+</section>
+<section id="meaning">
+  <h2 class="section-title">Номын гол санаа, сургамж</h2>
+  <p class="lead">“Алхемич” уншигчийг мөрөөдөл, зорилго, сонголт, амьдралын утгын талаар бодоход хүргэдэг.</p>
+  <div class="lesson-list">
+    <div class="lesson"><b>✦</b><span>Мөрөөдлөө бусдын айдас, эргэлзээгээр хязгаарлаж болохгүй.</span></div>
+    <div class="lesson"><b>✦</b><span>Аяллын явцад гарсан алдаа, саад бүрээс суралцаж болно.</span></div>
+    <div class="lesson"><b>✦</b><span>Өөрийгөө таних нь амьдралын чухал аяллын нэг хэсэг.</span></div>
+    <div class="lesson"><b>✦</b><span>Аз жаргал, үнэ цэнэ заримдаа бидний хайж буй зүйлээс илүү ойр байдаг.</span></div>
+  </div>
+</section>
+<section class="story">
+  <h2 class="section-title">Миний сэтгэгдэл</h2>
+  <p class="lead">Энэ ном мөрөөдөлдөө итгэж, зорилгынхоо төлөө алхам хийх хэрэгтэйг сануулдаг. Сантьягогийн аялал нь хүн зөвхөн хүрэх газраа бус, замдаа олж авсан мэдлэг, туршлагаараа өсөж хөгждөг гэдгийг харуулсан. “Алхемич” бол өөрийн хүсэл мөрөөдөл, амьдралын утгыг эргэцүүлэхэд туслах бүтээл юм.</p>
+</section>
+</main>
+<footer>✦ “Алхемич” — Мөрөөдөлдөө хүрэх аялал ✦</footer>
+</body>
+</html>
